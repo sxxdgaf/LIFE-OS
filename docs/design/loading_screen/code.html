@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LifeOS - Loading</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-ring {
+            background: rgba(13, 89, 242, 0.05);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(13, 89, 242, 0.2);
+        }
+        .progress-glow {
+            box-shadow: 0 0 15px rgba(13, 89, 242, 0.6);
+        }
+        .bg-gradient-custom {
+            background: radial-gradient(circle at center, #1a2235 0%, #101622 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display flex items-center justify-center min-h-screen overflow-hidden">
+<!-- Loading Screen Container -->
+<div class="relative flex flex-col items-center justify-center w-full h-full bg-gradient-custom">
+<!-- Abstract Geometric Logo -->
+<div class="relative mb-12">
+<div class="w-24 h-24 bg-primary/20 rounded-xl flex items-center justify-center rotate-45 border border-primary/30">
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center -rotate-45">
+<span class="material-symbols-outlined text-white text-4xl">
+                        grid_view
+                    </span>
+</div>
+</div>
+<!-- Decorative Glow behind logo -->
+<div class="absolute inset-0 bg-primary blur-3xl opacity-20 -z-10"></div>
+</div>
+<!-- LifeOS Branding -->
+<div class="text-center space-y-2 mb-16">
+<h1 class="text-slate-900 dark:text-slate-100 text-5xl font-bold tracking-tight">
+                LifeOS
+            </h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg font-light tracking-wide">
+                Level up your existence.
+            </p>
+</div>
+<!-- Glassmorphic Loading Ring -->
+<div class="relative w-20 h-20">
+<!-- Background Ring -->
+<div class="absolute inset-0 rounded-full border-4 border-slate-200/10 glass-ring"></div>
+<!-- Animated Loading Segment (SVG for precise circular arc) -->
+<svg class="absolute inset-0 w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle class="text-primary progress-glow" cx="50" cy="50" fill="none" r="46" stroke="currentColor" stroke-dasharray="200" stroke-dashoffset="120" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+</div>
+<!-- Loading Progress Indicator -->
+<div class="mt-24 w-64 px-4 flex flex-col items-center">
+<div class="w-full h-1 bg-slate-200/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary progress-glow" style="width: 65%;"></div>
+</div>
+<div class="mt-4 flex justify-between w-full opacity-60">
+<span class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-widest font-semibold">System Initializing</span>
+<span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold">65%</span>
+</div>
+</div>
+<!-- Decorative background elements -->
+<div class="absolute top-0 left-0 w-full h-full pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+</div>
+</div>
+</body></html>

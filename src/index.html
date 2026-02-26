@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="theme-color" content="#101622"/>
+  <title>LifeOS — Habit Tracker</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary':          '#0d59f2',
+            'background-light': '#f5f6f8',
+            'background-dark':  '#101622',
+          },
+          fontFamily: {
+            'display': ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            DEFAULT: '0.25rem',
+            lg:      '0.5rem',
+            xl:      '0.75rem',
+            full:    '9999px',
+          },
+          animation: {
+            'spin-slow': 'spin 2.4s linear infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── Glassmorphism ──────────────────────────────────────────── */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-ring {
+      background: rgba(13, 89, 242, 0.05);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 20px rgba(13, 89, 242, 0.2);
+    }
+    .progress-glow {
+      box-shadow: 0 0 15px rgba(13, 89, 242, 0.6);
+    }
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.35s;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    .bg-gradient-custom {
+      background: radial-gradient(circle at center, #1a2235 0%, #101622 100%);
+    }
+
+    /* ── Scrollbar ──────────────────────────────────────────────── */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    ::-webkit-scrollbar        { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track  { background: transparent; }
+    ::-webkit-scrollbar-thumb  { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+    /* ── Body ───────────────────────────────────────────────────── */
+    body {
+      min-height: 100dvh;
+      overscroll-behavior: none;
+    }
+    #app-root {
+      min-height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* ── Loading ring spin ──────────────────────────────────────── */
+    @keyframes spin-ring {
+      from { transform: rotate(-90deg); }
+      to   { transform: rotate(270deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-ring 2.4s linear infinite;
+    }
+
+    /* ── Smooth screen transition ───────────────────────────────── */
+    #app-root > * {
+      animation: fadeIn 0.18s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Material Symbols ───────────────────────────────────────── */
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+  <!-- Single app root — all screens render here -->
+  <div id="app-root"></div>
+
+  <!-- ES Module entry point -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
